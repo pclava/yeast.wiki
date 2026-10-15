@@ -50,6 +50,7 @@ All non-negative addresses (that is, with the top bit low) are user-level memory
 These addresses **cannot be accessed directly** as physical memory, as they always go through translation. To that end, the emulator provides *aliased* access to user memory at the addresses 0x8F0010000 → 0x8F3FFFFF. When it sees an address in this range, the emulator subtracts 0x8F000000 from it before performing the memory operation. This allows the kernel to bypass address translation and read and write directly to physical memory. See it in use in `kalloc()` in `kalloc.c`.
 
 The layout of kernel memory is provided:
+![kmem layout](https://github.com/pclava/yeast/blob/main/docs/kernel_mem_layout.png)
 
 Virtual user memory is divided as:
 - 0x00400000 : user text
